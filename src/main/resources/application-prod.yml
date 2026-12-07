@@ -1,0 +1,26 @@
+# Production settings, activated with SPRING_PROFILES_ACTIVE=prod
+# Tuned for small hosting instances (e.g. Render free/starter) and a serverless
+# Postgres such as Neon that scales to zero when idle.
+
+server:
+  # The platform terminates HTTPS and forwards plain HTTP. This makes the app
+  # trust X-Forwarded-* headers, so Swagger UI calls the API over https.
+  forward-headers-strategy: framework
+  tomcat:
+    threads:
+      max: 50          # plenty for a demo, saves memory on small instances
+
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 0          # close idle connections, so Neon can scale to zero
+      idle-timeout: 60000      # ms
+      max-lifetime: 300000     # ms
+      connection-timeout: 30000
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: WARN
+    

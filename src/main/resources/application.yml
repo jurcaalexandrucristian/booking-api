@@ -1,0 +1,39 @@
+server:
+  port: ${PORT:8080}   # hosting platforms pass the port in PORT
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/bookingdb}
+    username: ${DB_USER:booking}
+    password: ${DB_PASSWORD:booking}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # Flyway owns the schema; Hibernate only checks it
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+
+booking:
+  time-zone: Europe/Berlin   # working hours are interpreted in this zone
+  slot-step: 15m             # offer a start time every 15 minutes
+
+security:
+  jwt:
+    # Dev default only. In production set the JWT_SECRET environment variable
+    # to a long random value (e.g. output of: openssl rand -base64 48)
+    secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
+    expiry: 2h
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true   # adds /actuator/health/liveness (no DB check) and /readiness

@@ -1,0 +1,38 @@
+# Runs the API and PostgreSQL together:
+#   docker compose up --build
+# Then open http://localhost:8080/swagger-ui.html
+#
+# Optional: copy .env.example to .env and set your own values.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: bookingdb
+      POSTGRES_USER: booking
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-booking}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U booking -d bookingdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/bookingdb
+      DB_USER: booking
+      DB_PASSWORD: ${DB_PASSWORD:-booking}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me-0123456789abcdef}
+
+volumes:
+  pgdata:
