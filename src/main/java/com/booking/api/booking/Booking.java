@@ -32,40 +32,40 @@ public class Booking {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne (fetch = FetchType.LAZY, optional = false)
-    @JoinColumn (name = "customer_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "customer_id", nullable = false)
     private User customer;
 
-    @ManyToOne (fetch = FetchType.LAZY, optional = false)
-    @JoinColumn (name = "provider_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "provider_id", nullable = false)
     private User provider;
 
-    @ManyToOne (fetch = FetchType.LAZY, optional = false)
-    @JoinColumn (name = "service_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "service_id", nullable = false)
     private ServiceOffering service;
 
-    @Column (name = "start_time", nullable = false)
+    @Column(name = "start_time", nullable = false)
     private Instant startTime;
 
-    @Column (name = "end_time", nullable = false)
+    @Column(name = "end_time", nullable = false)
     private Instant endTime;
 
     @Enumerated (EnumType.STRING)
-    @Column (nullable = false, length = 20)
+    @Column(nullable = false, length = 20)
     private BookingStatus status = BookingStatus.PENDING;
 
-    @Column (columnDefinition = "TEXT")
+    @Column(columnDefinition = "TEXT")
     private String notes;
 
     @Version
-    private Long version;
+    private long version;
 
     @CreationTimestamp
-    @Column (name = "created_at", nullable = false, updatable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
     @UpdateTimestamp 
-    @Column (name = "updated_at", nullable = false)
+    @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
     protected Booking() {}
@@ -85,7 +85,7 @@ public class Booking {
         if (!startTime.isAfter(now))
             throw new BusinessRuleException("Booking start time must be in the future.");
         if (customer.getId() != null && customer.getId().equals(service.getProvider().getId()))
-            throw new BusinessRuleException("Customer cannot book their own service.");
+            throw new BusinessRuleException("Providers cannot book their own service.");
         return new Booking(customer, service, startTime, notes);
     }
 

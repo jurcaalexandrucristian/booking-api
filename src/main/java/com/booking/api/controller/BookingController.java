@@ -23,7 +23,7 @@ import com.booking.api.service.BookingService;
 import jakarta.validation.Valid;
 
 @RestController 
-@RequestMapping ("/api/bookings")
+@RequestMapping("/api/bookings")
 public class BookingController {
     private final BookingService bookingService;
 
@@ -32,36 +32,36 @@ public class BookingController {
     }
 
     @PostMapping
-    @PreAuthorize ("hasRole('CUSTOMER')")
+    @PreAuthorize("hasRole('CUSTOMER')")
     public ResponseEntity<BookingResponse> createBooking(@AuthenticationPrincipal Jwt jwt, 
                                                         @Valid @RequestBody BookingRequest request) {
         BookingResponse response = bookingService.create(CurrentUser.id(jwt), request);
         return ResponseEntity.created(URI.create("api/bookings/" + response.id())).body(response);
     }
 
-    @GetMapping ("/me")
+    @GetMapping("/me")
     public List<BookingResponse> myBookings(@AuthenticationPrincipal Jwt jwt) {
         return bookingService.findForCustomer(CurrentUser.id(jwt));
     }
 
-    @GetMapping ("/provider")
-    @PreAuthorize ("hasRole('PROVIDER')")
+    @GetMapping("/provider")
+    @PreAuthorize("hasRole('PROVIDER')")
     public List<BookingResponse> providerBookings(@AuthenticationPrincipal Jwt jwt) {
         return bookingService.findForProvider(CurrentUser.id(jwt));
     }
 
-    @GetMapping ("/{id}")
+    @GetMapping("/{id}")
     public BookingResponse get(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
         return bookingService.get(id, CurrentUser.id(jwt));
     }
 
-    @PostMapping ("/{id}/confirm")
-    @PreAuthorize ("hasAnyRole('PROVIDER', 'ADMIN')")
+    @PostMapping("/{id}/confirm")
+    @PreAuthorize("hasAnyRole('PROVIDER', 'ADMIN')")
     public BookingResponse confirm(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
         return bookingService.confirm(id, CurrentUser.id(jwt));
     }
 
-    @PatchMapping ("/{id}/cancel")
+    @PatchMapping("/{id}/cancel")
     public BookingResponse cancel(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
         return bookingService.cancel(id, CurrentUser.id(jwt));
     }

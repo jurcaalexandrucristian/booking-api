@@ -59,8 +59,8 @@ public class ScheduleService {
             List<WorkingHoursRequest> sortedBlocks = dayBlocks.stream()
                     .sorted(Comparator.comparing(WorkingHoursRequest::startTime))
                     .toList();
-            for (int i = 0; i < sortedBlocks.size() - 1; i++)
-                if (sortedBlocks.get(i).startTime().isBefore(sortedBlocks.get(i -1).endTime()))
+            for (int i = 1; i < sortedBlocks.size(); i++)
+                if (sortedBlocks.get(i).startTime().isBefore(sortedBlocks.get(i - 1).endTime()))
                     throw new BusinessRuleException("Overlapping working hours for " + day);
         });
     }

@@ -9,14 +9,14 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
 
 @Configuration 
-@OpenAPIDefinition (
-    info = @Info (
+@OpenAPIDefinition(
+    info = @Info(
         title = "Booking API",
         version = "1.0",
         description = "Appointment booking for small businesses: services, working hours, "
                 + "availability and bookings with double-booking protection."),
-    security = @SecurityRequirement (name = "bearerAuth"))
-@SecurityScheme (
+    security = @SecurityRequirement(name = "bearerAuth"))
+@SecurityScheme(
     name = "bearerAuth",
     type = SecuritySchemeType.HTTP,
     scheme = "bearer",

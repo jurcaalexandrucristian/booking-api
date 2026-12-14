@@ -15,7 +15,7 @@ import com.booking.api.service.AuthService;
 import jakarta.validation.Valid;
 
 @RestController 
-@RequestMapping ("/api/auth")
+@RequestMapping("/api/auth")
 public class AuthController {
     private final AuthService authService;
 
