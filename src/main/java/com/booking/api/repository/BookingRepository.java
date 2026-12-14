@@ -12,16 +12,16 @@ import org.springframework.data.repository.query.Param;
 import com.booking.api.booking.Booking;
 
 public interface BookingRepository extends JpaRepository<Booking, Long> {
-    @Query ("""
+    @Query("""
             SELECT COUNT(b) > 0 FROM Booking b
             WHERE b.provider.id = :providerId
              AND b.status <> com.booking.api.booking.BookingStatus.CANCELLED
              AND b.startTime < :end
              AND b.endTime > :start 
         """)
-    boolean existsActiveOverlapping(@Param ("providerId") Long providerId, @Param ("start") Instant start, @Param ("end") Instant endTime);
+    boolean existsActiveOverlapping(@Param("providerId") Long providerId, @Param("start") Instant start, @Param("end") Instant endTime);
 
-    @Query ("""
+    @Query("""
             SELECT b FROM Booking b
             WHERE b.provider.id = :providerId
              AND b.status <> com.booking.api.booking.BookingStatus.CANCELLED
@@ -29,7 +29,10 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
              AND b.endTime > :start
             ORDER BY b.startTime
         """)
-    List<Booking> findActiveRange(@Param ("providerId") Long providerId, @Param ("start") Instant start, @Param ("end") Instant end);
+    List<Booking> findActiveRange(@Param("providerId") Long providerId, @Param("start") Instant start, @Param("end") Instant end);
+
+    @Query(value ="SELECT true FROM pg_advisory_lock(:providerId)", nativeQuery = true)
+    Boolean lockProviderSchedule(@Param("providerId") Long providerId);
 
     @EntityGraph (attributePaths = {"service", "provider", "customer"})
     List<Booking> findByCustomerIdOrderByStartTimeDesc(Long customerId);

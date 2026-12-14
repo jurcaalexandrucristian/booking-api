@@ -48,6 +48,7 @@ public class BookingService {
         Booking booking = Booking.create(customer, service, request.startTime(), request.notes(), now);
         Long providerId = service.getProvider().getId();
         workingHoursChecker.requireWithinWorkingHours(providerId, booking.getStartTime(), booking.getEndTime());
+        bookingRepository.lockProviderSchedule(providerId);
 
         if (bookingRepository.existsActiveOverlapping(providerId, booking.getStartTime(), booking.getEndTime()))
             throw new BookingConflictException("This slot is already booked.");
