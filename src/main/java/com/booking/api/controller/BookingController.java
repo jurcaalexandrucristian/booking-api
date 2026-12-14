@@ -55,7 +55,7 @@ public class BookingController {
         return bookingService.get(id, CurrentUser.id(jwt));
     }
 
-    @PostMapping("/{id}/confirm")
+    @PatchMapping("/{id}/confirm")
     @PreAuthorize("hasAnyRole('PROVIDER', 'ADMIN')")
     public BookingResponse confirm(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
         return bookingService.confirm(id, CurrentUser.id(jwt));

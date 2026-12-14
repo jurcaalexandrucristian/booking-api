@@ -85,7 +85,7 @@ public class Booking {
         if (!startTime.isAfter(now))
             throw new BusinessRuleException("Booking start time must be in the future.");
         if (customer.getId() != null && customer.getId().equals(service.getProvider().getId()))
-            throw new BusinessRuleException("Providers cannot book their own service.");
+            throw new BusinessRuleException("Providers cannot book their own services.");
         return new Booking(customer, service, startTime, notes);
     }
 
