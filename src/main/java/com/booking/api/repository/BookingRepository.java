@@ -31,7 +31,7 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
         """)
     List<Booking> findActiveRange(@Param("providerId") Long providerId, @Param("start") Instant start, @Param("end") Instant end);
 
-    @Query(value ="SELECT true FROM pg_advisory_lock(:providerId)", nativeQuery = true)
+    @Query(value ="SELECT true FROM pg_advisory_xact_lock(:providerId)", nativeQuery = true)
     Boolean lockProviderSchedule(@Param("providerId") Long providerId);
 
     @EntityGraph (attributePaths = {"service", "provider", "customer"})
